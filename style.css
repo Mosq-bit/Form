@@ -1,0 +1,398 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background: #f3f4f6;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    max-width: 800px;
+    width: 100%;
+    margin: 0 auto;
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+    padding: 32px 24px;
+}
+
+/* Форма и шаги */
+.form-step {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.form-step.active-step {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+.step-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.btn-back-step {
+    background: none;
+    border: none;
+    font-size: 14px;
+    color: #6b7280;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 40px;
+    transition: all 0.2s;
+}
+
+.btn-back-step:hover {
+    background: #f3f4f6;
+    color: #1f2937;
+}
+
+.preview-step1 {
+    background: #f9fafb;
+    padding: 16px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    font-size: 14px;
+}
+
+/* Field Group */
+.field-group {
+    margin-bottom: 24px;
+}
+
+.field-group label {
+    display: block;
+    font-weight: 500;
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #374151;
+}
+
+.required {
+    color: #ef4444;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px 40px 12px 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    font-size: 15px;
+    transition: all 0.2s;
+    background: white;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+}
+
+.input-wrapper .clear-icon,
+.input-wrapper .info-icon,
+.input-wrapper .add-tag-icon {
+    position: absolute;
+    right: 12px;
+    color: #9ca3af;
+    cursor: pointer;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.input-wrapper .info-icon {
+    right: 40px;
+}
+
+.input-wrapper .add-tag-icon {
+    right: 40px;
+    color: #3b82f6;
+    font-weight: bold;
+}
+
+.input-wrapper .clear-icon:hover,
+.input-wrapper .info-icon:hover {
+    color: #4b5563;
+}
+
+/* Ошибка валидации */
+.error-border {
+    border-color: #ef4444 !important;
+}
+
+.error-message {
+    color: #ef4444;
+    font-size: 12px;
+    margin-top: 6px;
+    display: none;
+}
+
+.error-message.show {
+    display: block;
+}
+
+/* Кнопки */
+.btn-primary {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 40px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-primary:hover {
+    background: #2563eb;
+}
+
+.form-navigation {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 32px;
+}
+
+/* Теги */
+.tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.tag {
+    background: #eef2ff;
+    padding: 6px 12px;
+    border-radius: 30px;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #1e40af;
+}
+
+.tag .remove-tag {
+    cursor: pointer;
+    font-size: 12px;
+    color: #3b82f6;
+    font-weight: bold;
+}
+
+/* Группа зарплаты и времени */
+.salary-group, .time-group {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.salary-group .input-wrapper {
+    flex: 1;
+}
+
+.checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+/* Кастомный селект для времени (десктоп) */
+.custom-select-wrapper {
+    position: relative;
+    flex: 1;
+    user-select: none;
+}
+
+.custom-select-trigger {
+    background: white;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.custom-options {
+    position: absolute;
+    top: 110%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    max-height: 280px;
+    overflow-y: auto;
+    z-index: 100;
+    display: none;
+    box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+}
+
+.custom-options.open {
+    display: block;
+}
+
+.custom-option {
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.custom-option:hover {
+    background: #f3f4f6;
+}
+
+/* Модальное окно (мобильные селекты) */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: white;
+    width: 90%;
+    max-width: 340px;
+    border-radius: 28px;
+    overflow: hidden;
+    animation: slideUp 0.2s ease;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-header {
+    padding: 16px;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.close-modal {
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.modal-options-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.modal-option {
+    padding: 16px;
+    border-bottom: 1px solid #f3f4f6;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.modal-option:active {
+    background: #eef2ff;
+}
+
+/* Мобильные стили (до 767px) */
+@media (max-width: 767px) {
+    .container {
+        padding: 20px 16px;
+    }
+    
+    /* На мобилке все шаги видны одновременно? НЕТ, по условию "одним общим шагом на все блоки" 
+       Это значит, что форма становится длинной, но скрипт управляет видимостью? 
+       Уточнение: "в мобильном версии для телефонных экранов. Т.е. сначала при загрузки... шаг 1"
+       Значит логика шагов сохраняется, но визуально блоки идут друг за другом.
+       Оставляем пошаговость, но отступы как для 320px */
+    .field-group {
+        margin-bottom: 20px;
+    }
+    
+    .form-input, .custom-select-trigger, .btn-primary {
+        padding: 14px 16px;
+        font-size: 16px; /* Чтобы не было зума на iOS */
+    }
+    
+    .salary-group, .time-group {
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    .salary-group .input-wrapper, .time-group .custom-select-wrapper {
+        width: 100%;
+    }
+    
+    .checkbox-group {
+        gap: 12px;
+    }
+    
+    .step-header h3 {
+        font-size: 18px;
+    }
+}
+
+/* Подсказка при наведении (нативная) */
+[data-tooltip] {
+    position: relative;
+    cursor: help;
+}
+
+[data-tooltip]:before {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 130%;
+    right: 0;
+    background: #1f2937;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    white-space: nowrap;
+    z-index: 200;
+    display: none;
+    pointer-events: none;
+}
+
+[data-tooltip]:hover:before {
+    display: block;
+}

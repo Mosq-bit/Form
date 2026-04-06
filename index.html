@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Форма подачи вакансии</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Подключаем Font Awesome для иконок (чистый CSS, не jQuery) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <form id="vacancyForm" class="vacancy-form">
+            <!-- Шаг 1 -->
+            <div class="form-step step-1 active-step">
+                <div class="field-group">
+                    <label>Название вакансии <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <input type="text" id="vacancyTitle" placeholder="Например: UX/UI Дизайнер" class="form-input">
+                        <i class="fas fa-times clear-icon" data-target="vacancyTitle"></i>
+                        <i class="fas fa-info-circle info-icon" data-tooltip="Введите название должности. Минимум 5 символов."></i>
+                    </div>
+                    <div class="error-message" id="titleError"></div>
+                </div>
+                <div class="form-navigation">
+                    <button type="button" class="btn-next btn-primary">Далее</button>
+                </div>
+            </div>
+
+            <!-- Шаг 2 -->
+            <div class="form-step step-2">
+                <div class="step-header">
+                    <button type="button" class="btn-back-step"><i class="fas fa-arrow-left"></i> Назад</button>
+                    <h3>Основная информация</h3>
+                </div>
+                <!-- Превью шага 1 -->
+                <div class="preview-step1">
+                    <div class="preview-item"><span>Название:</span> <strong id="previewTitle"></strong></div>
+                </div>
+
+                <div class="field-group">
+                    <label>Тип занятости</label>
+                    <div class="input-wrapper select-desktop">
+                        <select id="employmentType" class="form-input">
+                            <option value="">Выберите тип</option>
+                            <option value="Полная">Полная</option>
+                            <option value="Частичная">Частичная</option>
+                            <option value="Стажировка">Стажировка</option>
+                        </select>
+                        <i class="fas fa-info-circle info-icon" data-tooltip="Выберите график работы"></i>
+                    </div>
+                    <!-- Мобильный попап для селекта будет создан динамически -->
+                </div>
+
+                <div class="field-group">
+                    <label>График работы</label>
+                    <div class="input-wrapper select-desktop">
+                        <select id="workSchedule" class="form-input">
+                            <option value="">Выберите график</option>
+                            <option value="5/2">5/2</option>
+                            <option value="2/2">2/2</option>
+                            <option value="Сменный">Сменный</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label>Зарплата</label>
+                    <div class="salary-group">
+                        <div class="input-wrapper">
+                            <input type="number" id="salaryFrom" placeholder="от" class="form-input">
+                            <i class="fas fa-times clear-icon" data-target="salaryFrom"></i>
+                        </div>
+                        <div class="input-wrapper">
+                            <input type="number" id="salaryTo" placeholder="до" class="form-input">
+                            <i class="fas fa-times clear-icon" data-target="salaryTo"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-navigation">
+                    <button type="button" class="btn-next btn-primary">Далее</button>
+                </div>
+            </div>
+
+            <!-- Шаг 3 -->
+            <div class="form-step step-3">
+                <div class="step-header">
+                    <button type="button" class="btn-back-step"><i class="fas fa-arrow-left"></i> Назад</button>
+                    <h3>Условия и требования</h3>
+                </div>
+
+                <!-- Поле с тегами: Условия -->
+                <div class="field-group tag-field">
+                    <label>Условия работы</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="conditionsInput" placeholder="Введите условие и нажмите +" class="form-input">
+                        <i class="fas fa-plus add-tag-icon" data-target="conditionsInput" data-tag-list="conditionsList"></i>
+                        <i class="fas fa-times clear-icon" data-target="conditionsInput"></i>
+                    </div>
+                    <div class="tags-container" id="conditionsList"></div>
+                </div>
+
+                <!-- Поле с тегами: Требования -->
+                <div class="field-group tag-field">
+                    <label>Требования</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="requirementsInput" placeholder="Введите требование и нажмите +" class="form-input">
+                        <i class="fas fa-plus add-tag-icon" data-target="requirementsInput" data-tag-list="requirementsList"></i>
+                        <i class="fas fa-times clear-icon" data-target="requirementsInput"></i>
+                    </div>
+                    <div class="tags-container" id="requirementsList"></div>
+                </div>
+
+                <!-- Поле с тегами: Обязанности -->
+                <div class="field-group tag-field">
+                    <label>Обязанности</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="dutiesInput" placeholder="Введите обязанность и нажмите +" class="form-input">
+                        <i class="fas fa-plus add-tag-icon" data-target="dutiesInput" data-tag-list="dutiesList"></i>
+                        <i class="fas fa-times clear-icon" data-target="dutiesInput"></i>
+                    </div>
+                    <div class="tags-container" id="dutiesList"></div>
+                </div>
+
+                <div class="form-navigation">
+                    <button type="button" class="btn-next btn-primary">Далее</button>
+                </div>
+            </div>
+
+            <!-- Шаг 4 -->
+            <div class="form-step step-4">
+                <div class="step-header">
+                    <button type="button" class="btn-back-step"><i class="fas fa-arrow-left"></i> Назад</button>
+                    <h3>Рабочие дни и время</h3>
+                </div>
+
+                <!-- Дни работы с чекбоксами -->
+                <div class="field-group">
+                    <label>Дни работы</label>
+                    <div class="checkbox-group" id="daysCheckboxGroup">
+                        <label><input type="checkbox" value="Пн"> Пн</label>
+                        <label><input type="checkbox" value="Вт"> Вт</label>
+                        <label><input type="checkbox" value="Ср"> Ср</label>
+                        <label><input type="checkbox" value="Чт"> Чт</label>
+                        <label><input type="checkbox" value="Пт"> Пт</label>
+                        <label><input type="checkbox" value="Сб"> Сб</label>
+                        <label><input type="checkbox" value="Вс"> Вс</label>
+                    </div>
+                    <div class="tags-container" id="daysTagsList"></div>
+                </div>
+
+                <!-- Время работы с кастомными селектами -->
+                <div class="field-group">
+                    <label>Время работы</label>
+                    <div class="time-group">
+                        <div class="custom-select-wrapper" id="timeFromSelect">
+                            <div class="custom-select-trigger"><span>07:00</span> <i class="fas fa-chevron-down"></i></div>
+                            <div class="custom-options"></div>
+                        </div>
+                        <span class="time-sep">—</span>
+                        <div class="custom-select-wrapper" id="timeToSelect">
+                            <div class="custom-select-trigger"><span>16:00</span> <i class="fas fa-chevron-down"></i></div>
+                            <div class="custom-options"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-navigation">
+                    <button type="submit" class="btn-submit btn-primary">Опубликовать</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Модальное окно для мобильных селектов -->
+    <div id="mobileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close-modal">&times;</span>
+                <h4>Выберите значение</h4>
+            </div>
+            <div class="modal-options-list"></div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
